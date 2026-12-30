@@ -36,6 +36,7 @@ export default class KeyboardBase {
         // イベント登録
         document.addEventListener('keydown', (e) => this.#handleKeyDown(e));
         document.addEventListener('keyup', (e) => this.#handleKeyUp(e));
+        window.addEventListener('blur', () => this.#resetPressedState());
 
         // マウスクリックで入力可能にする
         const allKeys = document.querySelectorAll("#keyboard div");
@@ -142,6 +143,11 @@ export default class KeyboardBase {
      * キーダウンイベント処理
      */
     #handleKeyDown(e) {
+        // Tabキーによるフォーカス移動などブラウザの既定動作を抑止
+        if (e.code === "Tab" || e.key === "Tab") {
+            e.preventDefault();
+        }
+
         // 長押し入力はスキップ
         if (e.repeat) return;
 
@@ -262,6 +268,18 @@ export default class KeyboardBase {
         for (const key of keys) {
             key.classList.toggle("active", isActive);
         }
+    }
+
+    /**
+     * ウィンドウのフォーカス喪失時などに押下中の状態をリセット
+     */
+    #resetPressedState() {
+        if (this.isShift) {
+            this.#setShiftState(false);
+        }
+        this.clickStatus = false;
+        const activeKeys = document.querySelectorAll("#keyboard div.active");
+        activeKeys.forEach(key => key.classList.remove("active"));
     }
 
     /**
