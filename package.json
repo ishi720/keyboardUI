@@ -10,7 +10,9 @@
   "author": "ishi720",
   "license": "MIT",
   "devDependencies": {
-    "eslint": "8.x.x"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   },
   "dependencies": {
     "sass": "1.x.x"

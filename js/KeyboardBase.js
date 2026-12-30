@@ -8,7 +8,7 @@ export default class KeyboardBase {
         this.originalText = targetText; // オリジナルテキスト
         this.currentText = this.originalText; // 入力用テキスト
         this.isKeyboardAssist = true; // 入力補助ON（デフォルト）
-        this.indexMap = this.#createIndexMap(targetText, this.currentText); // 文字ののインデックス対応表
+        this.indexMap = this.#createIndexMap(targetText); // 文字ののインデックス対応表
         this.charPos = 0; // 入力中の文字位置
         this.isShift = false; // Shiftキー押下中フラグ
         this.codeList = []; // キーリスト
@@ -290,7 +290,7 @@ export default class KeyboardBase {
                 this.currentIndex = 0;
                 this.originalText = this.inputList[0];
                 this.decomposeText();
-                this.indexMap = this.#createIndexMap(this.originalText, this.currentText);
+                this.indexMap = this.#createIndexMap(this.originalText);
                 this.charPos = 0;
                 retryBtn.style.display = 'none';
 
@@ -331,7 +331,7 @@ export default class KeyboardBase {
         this.currentIndex = (this.currentIndex + 1) % this.inputList.length;
         this.originalText = this.inputList[this.currentIndex];
         this.currentText = this.inputList[this.currentIndex];
-        this.indexMap = this.#createIndexMap(this.originalText, this.currentText);
+        this.indexMap = this.#createIndexMap(this.originalText);
 
         // 入力状態・表示を初期化
         this.#resetDisplayState();
@@ -434,10 +434,9 @@ export default class KeyboardBase {
     /**
      * オリジナル文字列と分離済み文字列のインデックス対応表を作成
      * @param {string} original オリジナル文字列
-     * @param {string} separated 分離済み文字列
      * @return {Array} インデックス対応表
      */
-    #createIndexMap(original, separated) {
+    #createIndexMap(original) {
         const map = [];
         let sepIndex = 0;
         for (let i = 0; i < original.length; i++) {
